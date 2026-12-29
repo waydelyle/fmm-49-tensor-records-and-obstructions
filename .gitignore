@@ -1,0 +1,14 @@
+# Compiled binaries
+verify_tensors
+*.o
+*.out
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# OS and editor artifacts
+.DS_Store
+*.swp
+*~

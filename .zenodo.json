@@ -1,0 +1,25 @@
+{
+  "title": "Forty-Nine Exact Matrix Multiplication Tensor World Records, Two Pure-Ternary Records, and Cyclic Trace-Invariant and Mod-4 Obstruction Theorems",
+  "upload_type": "dataset",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)"
+    }
+  ],
+  "description": "Exact matrix multiplication tensor certificates, portable exact verifiers, and algebraic obstruction proofs. Contains 49 live worldwide all-field matrix multiplication rank world records (9 classic formats with max dimension <= 16 and 40 large formats with max dimension 17..32; -411 exact multiplications saved vs closed benchmark, -405 strictly independent under leave-one-out mutual 32-cube closure; 497,444,863 exact Brent equations certified with zero mismatches; ring split 2 ZT, 7 Z, 25 Z[1/2], 15 Q) plus 2 ring-specific pure-ternary ZT records (6x15x15:867 ZT and 3x14x15:462 ZT; 2,219,400 exact Brent equations; 51 certificates and 499,664,263 total exact Brent equations). Also includes exact proofs and verification code for the GL(Qbar)^3 x (Qbar*)^R cyclic trace-invariant orbit obstruction theorem (verified on 4x4x4:48 Z[1/2], 4x4x6:72 Q, and 6x6x6:151 Q), the 491-equation GF(2) XOR Farkas mod-4 Hensel lift obstruction certificate for AlphaTensor 4x4x4:47 F_2, and the independently replicated 0/403 clean-room F_2 -> Z/4Z rank-48 liftability survey.",
+  "keywords": [
+    "fast matrix multiplication",
+    "tensor rank",
+    "Brent equations",
+    "exact arithmetic",
+    "Strassen algorithm",
+    "ternary tensors",
+    "dyadic tensors",
+    "p-adic obstruction",
+    "cyclic trace invariant",
+    "Hensel lifting",
+    "Farkas certificate"
+  ]
+}
