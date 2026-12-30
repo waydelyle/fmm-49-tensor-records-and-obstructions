@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-Portable Pure-Python Exact Verifier for Algebraic Obstruction Theorems.
+Portable Pure-Python Exact Verifier for Algebraic Obstruction Certificates
+and Cyclic Pair-Trace Denominator Histograms.
 
-Zero third-party dependencies (Python 3 stdlib only) and zero floating-point
-arithmetic anywhere in verification logic.
+Requires Python 3.10+ (uses PEP 604 union-type syntax). Zero third-party
+dependencies (Python stdlib only) and zero floating-point arithmetic anywhere
+in verification logic. All validation checks use explicit exceptions so they
+remain fully enforced under `python3 -O`.
 
 Verifies:
   1. AlphaTensor 4x4x4:47 (F_2) Mod-4 Hensel Lift Obstruction Certificate
-     (certificates/mod4_certificate.json):
+     (certificates/mod4_certificate.json; mod-4 nonliftability and 2117/2118/139
+     Jacobian rigidity previously established by Kauers and Moosbauer
+     arXiv:2212.01175, Cloudroom 2026 Theorem 4, and Stapleton 2026):
        - Verifies SHA-256 of member 4,4,4.npy from factorizations_f2.npz.
        - Verifies all 4,096 mod-2 Brent equations.
        - Verifies the 491 unique equation indices XOR to (0, 0, 0) on all 2,256
@@ -16,15 +21,23 @@ Verifies:
          rank([J|b]) = 2118, nullity = 139, and verifies dim(gauge) = 139
          with every gauge generator lying inside ker(J).
 
-  2. Cyclic Trace-Invariant Orbit Obstructions under GL(Qbar)^3 x (Qbar*)^R:
-       - Verifies gauge invariance of tr(T_r T_s) under an explicit non-trivial
-         (P, Q, R) in GL(Q)^3 and per-term rescaling a_r b_r c_r = 1.
+  2. Cyclic Pair-Trace Denominator Histograms under GL(Qbar)^3 x (Qbar*)^(2R)
+     (each term scaling triple (a_r, b_r, c_r) with a_r b_r c_r = 1 has two
+     free parameters, giving a 2R-dimensional rescaling torus before quotienting
+     any kernel; pairwise trace integrality barrier and 4x4x4:48 half-valued
+     witness previously established by Moran, Schwartz, and Yuan
+     arXiv:2602.13171 Section 3.2 & Proposition 3 and Aghilliotti 2026):
+       - Checks denominator-histogram preservation under an explicit non-trivial
+         (P, Q, R) in GL_4(Q)^3 and per-term rescaling a_r b_r c_r = 1 (exact
+         pairwise invariance of each tr(T_r T_s) follows from the algebraic
+         conjugation proof).
        - Lille 4x4x4:48 Z[1/2]: exact Brent check + 128/1128 pairs with
          tr(T_r T_s) = 1/2 on axes 0 and 1 (0 on axis 2) -> 2-adic obstruction.
-       - 4x4x6:72 Q: 384/2556 pairs with denominator 2 on axes 0 and 1
+       - 4x4x6:72 Q: 384/2556 pairs with reduced denominator 2 on axes 0 and 1
          (0 on axis 2) -> 2-adic obstruction.
-       - 6x6x6:151 Q: 288 halves, 216 thirds, 72 quarters (of 11,325 pairs)
-         on all three axes -> simultaneous 2-adic and 3-adic obstructions.
+       - 6x6x6:151 Q: 288 pairs with denominator 2, 216 with denominator 3,
+         and 72 with denominator 4 (of 11,325 pairs) on all three axes ->
+         simultaneous 2-adic and 3-adic obstructions.
 
 Usage:
   python3 verification/verify_obstructions.py [--cache-dir DIR]
@@ -94,6 +107,11 @@ def fetch_or_load(filename: str, cache_dir: pathlib.Path | None) -> bytes:
     return raw
 
 
+def _require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
 def gf2_rank(rows: list[int]) -> int:
     basis: dict[int, int] = {}
     for x in rows:
@@ -117,11 +135,11 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
         raw = zf.read("4,4,4.npy")
 
     sha = hashlib.sha256(raw).hexdigest()
-    assert sha == cert["member_sha256"], "member_sha256 mismatch"
+    _require(sha == cert["member_sha256"], "member_sha256 mismatch")
     print(f"  4,4,4.npy SHA-256 match: {sha}")
 
     # Pure-Python .npy parser
-    assert raw[:6] == b"\x93NUMPY"
+    _require(raw[:6] == b"\x93NUMPY", "Invalid .npy magic header")
     major = raw[6]
     if major == 1:
         hlen = struct.unpack("<H", raw[8:10])[0]
@@ -135,7 +153,7 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
     shape = hdr["shape"]
     descr = hdr["descr"]
     payload = raw[hdr_end:]
-    assert shape == (3, 16, 47), f"Unexpected shape {shape}"
+    _require(shape == (3, 16, 47), f"Unexpected shape {shape}")
 
     if descr in ("<i4", "|i4"):
         vals = struct.unpack(f"<{len(payload) // 4}i", payload)
@@ -198,28 +216,34 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
         W = [[W_raw[r][(c % 4) * 4 + (c // 4)] for c in range(16)] for r in range(R)]
         T = eval_tensor(U, V, W)
     else:
-        assert tr_err == 0
+        _require(tr_err == 0, f"Trace-convention mod-2 error count nonzero: {tr_err}")
         W = W_raw
         T = T_raw
 
-    assert all(
-        (T[a][b][c] & 1) == target_trace[a][b][c]
-        for a in range(16)
-        for b in range(16)
-        for c in range(16)
+    _require(
+        all(
+            (T[a][b][c] & 1) == target_trace[a][b][c]
+            for a in range(16)
+            for b in range(16)
+            for c in range(16)
+        ),
+        "F_2 Brent check failed in trace convention",
     )
     print("  F_2 Brent check (trace convention): 4096/4096 PASS")
 
     eqs = cert["equations"]
-    assert len(eqs) == 491 and len(set(eqs)) == 491
-    assert all(0 <= idx < 4096 for idx in eqs)
+    _require(
+        len(eqs) == 491 and len(set(eqs)) == 491,
+        f"Expected 491 unique equation indices, got {len(eqs)} ({len(set(eqs))} unique)",
+    )
+    _require(all(0 <= idx < 4096 for idx in eqs), "Equation index out of range [0, 4095]")
 
     rhs = [0] * 4096
     for a in range(16):
         for b in range(16):
             for c in range(16):
                 diff = T[a][b][c] - target_trace[a][b][c]
-                assert diff % 2 == 0
+                _require(diff % 2 == 0, f"Odd Brent residual at ({a}, {b}, {c}): {diff}")
                 rhs[256 * a + 16 * b + c] = (diff // 2) & 1
 
     # Direct XOR Farkas witness check
@@ -243,7 +267,10 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
     nz_u = sum(sum(row) for row in acc_u)
     nz_v = sum(sum(row) for row in acc_v)
     nz_w = sum(sum(row) for row in acc_w)
-    assert (nz_u, nz_v, nz_w) == (0, 0, 0) and acc_rhs == 1
+    _require(
+        (nz_u, nz_v, nz_w) == (0, 0, 0) and acc_rhs == 1,
+        f"XOR certificate failed: vars_xor=({nz_u},{nz_v},{nz_w}), rhs_xor={acc_rhs}",
+    )
     print(f"  XOR Farkas certificate (491 unique eqs): vars_xor=({nz_u},{nz_v},{nz_w}), rhs_xor={acc_rhs} PASS")
 
     # Exact GF(2) ranks of Jacobian J and augmented [J|b]
@@ -267,7 +294,10 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
     rk_J = gf2_rank(rows_J)
     rk_aug = gf2_rank(rows_aug)
     nullity = 2256 - rk_J
-    assert rk_J == 2117 and rk_aug == 2118 and nullity == 139
+    _require(
+        rk_J == 2117 and rk_aug == 2118 and nullity == 139,
+        f"Unexpected GF(2) ranks: rank(J)={rk_J}, rank([J|b])={rk_aug}, nullity={nullity}",
+    )
 
     # Infinitesimal gauge tangent space over GF(2)
     def pack(dU, dV, dW) -> int:
@@ -323,7 +353,10 @@ def verify_mod4_certificate(repo_root: pathlib.Path, cache_dir: pathlib.Path | N
 
     in_ker = all(((row & g).bit_count() & 1) == 0 for g in gauge_vecs for row in rows_J)
     gdim = gf2_rank(gauge_vecs)
-    assert in_ker and gdim == 139 and gdim == nullity
+    _require(
+        in_ker and gdim == 139 and gdim == nullity,
+        f"Gauge check failed: in_ker={in_ker}, gdim={gdim}, nullity={nullity}",
+    )
     print(
         f"  Exact GF(2) linear algebra: rank(J)={rk_J}, rank([J|b])={rk_aug}, "
         f"nullity={nullity}, dim(gauge)={gdim} (all_in_ker={in_ker}) PASS"
@@ -401,13 +434,13 @@ def verify_cyclic_trace_obstructions(cache_dir: pathlib.Path | None) -> None:
     mpl = bz2.decompress(mpl_bz2).decode("utf-8")
     tset = mpl.split("TriadSet(", 1)[1]
     triads = tset.split("Triad([")[1:]
-    assert len(triads) == 48
+    _require(len(triads) == 48, f"Expected 48 triads in Lille scheme, got {len(triads)}")
     U_l, V_l, W_l = [], [], []
     for tb in triads:
         mats_txt = re.findall(r"Matrix\(4,\s*4,\s*(\[\[.*?\]\])\)", tb, flags=re.S)
-        assert len(mats_txt) == 3
+        _require(len(mats_txt) == 3, f"Expected 3 matrices per triad, got {len(mats_txt)}")
         parsed = [[Fraction(x) for x in re.findall(r"-?\d+(?:/\d+)?", mt)] for mt in mats_txt]
-        assert all(len(row) == 16 for row in parsed)
+        _require(all(len(row) == 16 for row in parsed), "Expected 16 entries per 4x4 matrix")
         U_l.append(parsed[0])
         V_l.append(parsed[1])
         W_l.append(parsed[2])
@@ -434,12 +467,17 @@ def verify_cyclic_trace_obstructions(cache_dir: pathlib.Path | None) -> None:
                     for w in range(16):
                         if row[w] != (Fraction(1) if w == w_star else Fraction(0)):
                             mis += 1
-    assert mis == 0
+    _require(mis == 0, f"Lille 4x4x4:48 Brent check failed with {mis} mismatches")
     lille_denoms = compute_cyclic_trace_denoms(U_l, V_l, W_l, (4, 4, 4))
-    assert lille_denoms == [{1: 1000, 2: 128}, {1: 1000, 2: 128}, {1: 1128}]
+    _require(
+        lille_denoms == [{1: 1000, 2: 128}, {1: 1000, 2: 128}, {1: 1128}],
+        f"Unexpected Lille denominator histogram: {lille_denoms}",
+    )
     print(f"  Lille 4x4x4:48 Z[1/2] (4096/4096 Brent PASS): axes denoms={lille_denoms} -> 128/1128 halves PASS")
 
-    # Verify invariance under an explicit non-trivial (P, Q, R) in GL_4(Q)^3 and scaling (2, 3, 1/6)
+    # Verify denominator-histogram preservation under an explicit non-trivial
+    # (P, Q, R) in GL_4(Q)^3 and per-term rescaling (2, 3, 1/6) in (Q*)^(2*48)
+    # (exact pairwise invariance of each tr(T_r T_s) follows from the algebraic proof)
     P = [Fraction(x) for x in [2, 1, 0, 1, 0, 3, 1, 0, 1, 0, 2, 1, 0, 1, 1, 2]]
     Q = [Fraction(x) for x in [1, 2, 0, 0, 0, 1, 1, 0, 1, 0, 1, 2, 0, 0, 1, 3]]
     Rm = [Fraction(x) for x in [3, 0, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0, 0, 1]]
@@ -448,29 +486,44 @@ def verify_cyclic_trace_obstructions(cache_dir: pathlib.Path | None) -> None:
     V_g = [[x * Fraction(3) for x in matmul_exact(matmul_exact(Q, V_l[r], 4, 4, 4), Ri, 4, 4, 4)] for r in range(48)]
     W_g = [[x * Fraction(1, 6) for x in matmul_exact(matmul_exact(Rm, W_l[r], 4, 4, 4), Pi, 4, 4, 4)] for r in range(48)]
     lille_gauge_denoms = compute_cyclic_trace_denoms(U_g, V_g, W_g, (4, 4, 4))
-    assert lille_gauge_denoms == lille_denoms
-    print("  Gauge-invariance test under GL_4(Q)^3 x (Q*)^48: IDENTICAL PASS")
+    _require(
+        lille_gauge_denoms == lille_denoms,
+        f"Transformed denominator histogram mismatch: {lille_gauge_denoms} != {lille_denoms}",
+    )
+    print("  Transformed denominator-histogram preservation under GL_4(Q)^3 x (Q*)^(2*48): IDENTICAL PASS")
 
     # 2b. 4x4x6:72 Q
     d446 = json.loads(fetch_or_load("4x4x6_m72_Q.json", cache_dir).decode("utf-8"))
-    assert d446["n"] == [4, 4, 6] and d446["m"] == 72
+    _require(
+        d446["n"] == [4, 4, 6] and d446["m"] == 72,
+        f"Unexpected 4x4x6:72 header: n={d446.get('n')}, m={d446.get('m')}",
+    )
     U446 = [[Fraction(x) for x in row] for row in d446["u"]]
     V446 = [[Fraction(x) for x in row] for row in d446["v"]]
     W446 = [[Fraction(x) for x in row] for row in d446["w"]]
     den446 = compute_cyclic_trace_denoms(U446, V446, W446, (4, 4, 6))
-    assert den446 == [{1: 2172, 2: 384}, {1: 2172, 2: 384}, {1: 2556}]
-    print(f"  4x4x6:72 Q: axes denoms={den446} -> 384/2556 halves PASS")
+    _require(
+        den446 == [{1: 2172, 2: 384}, {1: 2172, 2: 384}, {1: 2556}],
+        f"Unexpected 4x4x6:72 denominator histogram: {den446}",
+    )
+    print(f"  4x4x6:72 Q: axes denoms={den446} -> 384/2556 reduced denom 2 PASS")
 
     # 2c. 6x6x6:151 Q
     d666 = json.loads(fetch_or_load("6x6x6_m151_Q.json", cache_dir).decode("utf-8"))
-    assert d666["n"] == [6, 6, 6] and d666["m"] == 151
+    _require(
+        d666["n"] == [6, 6, 6] and d666["m"] == 151,
+        f"Unexpected 6x6x6:151 header: n={d666.get('n')}, m={d666.get('m')}",
+    )
     U666 = [[Fraction(x) for x in row] for row in d666["u"]]
     V666 = [[Fraction(x) for x in row] for row in d666["v"]]
     W666 = [[Fraction(x) for x in row] for row in d666["w"]]
     den666 = compute_cyclic_trace_denoms(U666, V666, W666, (6, 6, 6))
     expected_666 = {1: 10749, 2: 288, 3: 216, 4: 72}
-    assert den666 == [expected_666, expected_666, expected_666]
-    print(f"  6x6x6:151 Q: axes denoms={den666} -> 288 halves, 216 thirds, 72 quarters PASS")
+    _require(
+        den666 == [expected_666, expected_666, expected_666],
+        f"Unexpected 6x6x6:151 denominator histogram: {den666}",
+    )
+    print(f"  6x6x6:151 Q: axes denoms={den666} -> 288 denom-2, 216 denom-3, 72 denom-4 PASS")
 
 
 def main() -> int:

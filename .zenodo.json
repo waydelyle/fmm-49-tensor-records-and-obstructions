@@ -1,14 +1,15 @@
 {
-  "title": "Forty-Nine Exact Matrix Multiplication Tensor World Records, Two Pure-Ternary Records, and Cyclic Trace-Invariant and Mod-4 Obstruction Theorems",
+  "title": "Exact Matrix Multiplication Tensor Records (51 Certified Schemes), Cyclic Pair-Trace Histograms, and Mod-4 Hensel Lift Obstruction Certificate",
   "upload_type": "dataset",
   "license": "MIT",
   "creators": [
     {
       "name": "Lyle, Wayde",
-      "affiliation": "Independent (Isle of Man)"
+      "affiliation": "Independent (Isle of Man)",
+      "orcid": "0009-0002-3379-4540"
     }
   ],
-  "description": "Exact matrix multiplication tensor certificates, portable exact verifiers, and algebraic obstruction proofs. Contains 49 live worldwide all-field matrix multiplication rank world records (9 classic formats with max dimension <= 16 and 40 large formats with max dimension 17..32; -411 exact multiplications saved vs closed benchmark, -405 strictly independent under leave-one-out mutual 32-cube closure; 497,444,863 exact Brent equations certified with zero mismatches; ring split 2 ZT, 7 Z, 25 Z[1/2], 15 Q) plus 2 ring-specific pure-ternary ZT records (6x15x15:867 ZT and 3x14x15:462 ZT; 2,219,400 exact Brent equations; 51 certificates and 499,664,263 total exact Brent equations). Also includes exact proofs and verification code for the GL(Qbar)^3 x (Qbar*)^R cyclic trace-invariant orbit obstruction theorem (verified on 4x4x4:48 Z[1/2], 4x4x6:72 Q, and 6x6x6:151 Q), the 491-equation GF(2) XOR Farkas mod-4 Hensel lift obstruction certificate for AlphaTensor 4x4x4:47 F_2, and the independently replicated 0/403 clean-room F_2 -> Z/4Z rank-48 liftability survey.",
+  "description": "Exact matrix multiplication tensor certificates, standalone zero-float verifiers, exact cyclic pair-trace denominator histograms, and an explicit mod-4 Hensel lift obstruction certificate (v1.0.2, updating v1.0.1 DOI 10.5281/zenodo.25771784; sibling v1.0.0 DataCite record 10.5281/zenodo.25771886). Archives 51 exact machine-verified tensor schemes (499,664,263 exact Brent equations certified with zero mismatches and zero empty terms). Against an expanded competitive comparison incorporating sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC), the archive achieves 42 strict global improvements at release (2 classic <= 16 and 40 large 17..32; 395 benchmark / 389 leave-one-out strict-winner multiplications saved) and 39 surviving strict global records as of 2026-12-30 18:00 UTC (4x11x13:395 Z[1/2] and 38 large formats; 375 benchmark / 369 leave-one-out strict-winner savings) following three later Dec 30 global ties in compxed/fmm-4x4x6 (commit f69b65c6). Also includes three ring-specific pure-ternary (ZT) results: 6x15x15:867 ZT (strict vs 868 ZT; global 855 Q), 7x9x13:559 ZT (strict vs 563 ZT; superseded globally by Putumbaka 557), and 3x14x15:462 ZT (strict at release vs 468 ZT; later tied on Dec 30 by compxed). Provides exact cyclic pair-trace denominator histograms under GL(Qbar)^3 x (Qbar*)^(2R) for ranks 48, 72, and 151 (building on Moran, Schwartz, and Yuan arXiv:2602.13171 and Aghilliotti 2026) and an explicit 491-row GF(2) XOR Farkas witness (certificates/mod4_certificate.json) for AlphaTensor 4x4x4:47 mod-4 nonliftability (building on Kauers and Moosbauer arXiv:2212.01175, Cloudroom 2026, and Stapleton 2026), together with a reported-only empirical summary of a 403-scheme rank-48 mod-4 lift survey.",
   "keywords": [
     "fast matrix multiplication",
     "tensor rank",

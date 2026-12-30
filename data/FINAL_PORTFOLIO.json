@@ -1,27 +1,67 @@
 {
-  "title": "Forty-Nine Exact Matrix Multiplication Tensor World Records, Two Pure-Ternary Records, and Cyclic Trace-Invariant and Mod-4 Obstruction Theorems",
+  "title": "Exact Matrix Multiplication Tensor Records (51 Certified Schemes), Cyclic Pair-Trace Histograms, and Mod-4 Hensel Lift Obstruction Certificate",
+  "version": "1.0.2",
   "date_utc": "2026-12-29T22:28:00Z",
+  "updated_utc": "2026-12-30T18:00:00Z",
+  "previous_release_doi": "10.5281/zenodo.25771784",
+  "sibling_v1_0_0_datacite_doi": "10.5281/zenodo.25771886",
   "companion_repository": "https://github.com/waydelyle/fmm-ternary-records",
   "companion_overlap_count": 0,
   "summary": {
-    "total_global_world_records": 49,
-    "classic_le16_count": 9,
-    "large_17_32_count": 40,
-    "total_mults_saved_vs_benchmark": 411,
-    "total_mults_saved_vs_loo_mutual": 405,
+    "total_archived_global_schemes": 49,
+    "classic_le16_archived": 9,
+    "large_17_32_archived": 40,
+    "strict_global_improvements_at_release_dec29": 42,
+    "classic_le16_release_strict": 2,
+    "large_17_32_release_strict": 40,
+    "strict_global_records_live_dec30": 39,
+    "classic_le16_live_strict": 1,
+    "large_17_32_live_strict": 38,
+    "pre_release_superseded_count": 6,
+    "pre_release_prior_tie_count": 1,
+    "post_release_dec30_global_ties_count": 3,
+    "strict_winner_mults_saved_release_benchmark": 395,
+    "strict_winner_mults_saved_release_loo": 389,
+    "strict_winner_mults_saved_live_dec30_benchmark": 375,
+    "strict_winner_mults_saved_live_dec30_loo": 369,
+    "signed_net_mults_saved_release_benchmark": 380,
+    "signed_net_mults_saved_release_loo": 374,
+    "signed_net_mults_saved_live_dec30_benchmark": 360,
+    "signed_net_mults_saved_live_dec30_loo": 354,
+    "original_unexpanded_benchmark_mults_saved": 411,
+    "original_unexpanded_loo_mults_saved": 405,
     "global_brent_equations_certified": 497444863,
-    "ring_counts": {
+    "archived_ring_counts": {
       "ZT": 2,
       "Z": 7,
       "Z[1/2]": 25,
       "Q": 15
     },
-    "ring_specific_zt_records_count": 2,
+    "release_42_ring_counts": {
+      "ZT": 1,
+      "Z": 7,
+      "Z[1/2]": 21,
+      "Q": 13
+    },
+    "live_39_ring_counts": {
+      "ZT": 0,
+      "Z": 7,
+      "Z[1/2]": 20,
+      "Q": 12
+    },
+    "ring_specific_zt_records_separate_count": 2,
+    "ring_specific_zt_records_total_count": 3,
     "ring_specific_zt_brent_equations": 2219400,
     "total_certificates": 51,
     "total_brent_equations_certified": 499664263
   },
-  "global_world_records": [
+  "competitive_ledger_notes": {
+    "pre_release_comparator": "sriputumbaka/fmm-verified-table commit 02e49b74 (public GitHub PushEvent 31776152068 at 2026-12-29 22:00:20 UTC, predating portfolio 22:28 UTC and v1.0.0/v1.0.1 releases 22:40-22:44 UTC) already contained 6 strictly lower classic ranks (9x13x13:969, 5x13x15:666, 7x12x16:868, 5x16x16:858, 7x9x13:557, 9x11x13:828) and 1 equal rank (8x11x14:796).",
+    "post_release_ties_dec30": "compxed/fmm-4x4x6 commit f69b65c6 (2026-12-30) added 3 global ties (5x7x14:346 ZT, 5x21x24:1609 Q, 7x12x17:930 Z[1/2]) and 1 ZT tie (3x14x15:462 ZT).",
+    "coefficient_qualification": "Comparing against all-field (char-0 and incl-F2) tables serves as a conservative rank screen; 25 Z[1/2] schemes require characteristic != 2 and 15 Q schemes require characteristic 0 (or primes not dividing their denominators), whereas only ZT and Z schemes hold over every commutative ring including F_2.",
+    "benchmark_input_scope": "Historical benchmark closure inputs are reconstructed from the cited public repositories and commits rather than bundled in full inside this archive."
+  },
+  "global_schemes": [
     {
       "format": "4x11x13",
       "dims": [
@@ -44,7 +84,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/4x11x13_m395_Z12.json.gz",
       "sha256_gz": "a8cd1f7bc1bc08f1b41f08dc13d0c78b565de2ad03e3a7e0df41bfff7f4599c9",
-      "sha256_json": "7114fb82be7d91e45b5afc1220394f9a0ec724a108c09763f3b8b29a197e674d"
+      "sha256_json": "7114fb82be7d91e45b5afc1220394f9a0ec724a108c09763f3b8b29a197e674d",
+      "expanded_dec29_closed": 396,
+      "live_dec30_closed": 396,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "4x12x17",
@@ -68,7 +112,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/4x12x17_m546_Z12.json.gz",
       "sha256_gz": "123c2b32ec46ed72e388044d0b5c505b790ca9574fe1301e6e935287781e2f89",
-      "sha256_json": "eed380adf6f55e71a4418564750c933627ba31963dfa0388bebcf1841131a4d0"
+      "sha256_json": "eed380adf6f55e71a4418564750c933627ba31963dfa0388bebcf1841131a4d0",
+      "expanded_dec29_closed": 550,
+      "live_dec30_closed": 550,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "4x12x18",
@@ -92,7 +140,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/4x12x18_m576_Z12.json.gz",
       "sha256_gz": "1a47e3d634785e46295d259f240fc1d5b2169f263953dc6c0f47dfd37bc16fb0",
-      "sha256_json": "98be320b634de48e154839c6c6104f8d52892dabd0181ebd36275c5effc4a97e"
+      "sha256_json": "98be320b634de48e154839c6c6104f8d52892dabd0181ebd36275c5effc4a97e",
+      "expanded_dec29_closed": 580,
+      "live_dec30_closed": 580,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "4x12x31",
@@ -116,7 +168,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/4x12x31_m980_Z.json.gz",
       "sha256_gz": "10a6ca7e11f42ade9cd9de6d29c81ec22f3dc8b677c8b4151d02e9ee9aaba95e",
-      "sha256_json": "25f6be3da615a266dacb42b9a485296cc142b1bca380657607a33d4967ccecee"
+      "sha256_json": "25f6be3da615a266dacb42b9a485296cc142b1bca380657607a33d4967ccecee",
+      "expanded_dec29_closed": 990,
+      "live_dec30_closed": 990,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x7x14",
@@ -140,7 +196,12 @@
       "method": "Depth-2 oblique hyperplane projection + exact 3-mode 2-reduction from 6x7x15:420 ZT",
       "certificate_file": "certificates/global_49/5x7x14_m346_ZT.json.gz",
       "sha256_gz": "0cce703c247400e9964e78a4ba030e9bedde712379caf06fde8deecedb692008",
-      "sha256_json": "16d7001650a49ac4b1f6b2a6f955eaa7560a7badef9736ed4cfb1f468ca2cd00"
+      "sha256_json": "16d7001650a49ac4b1f6b2a6f955eaa7560a7badef9736ed4cfb1f468ca2cd00",
+      "expanded_dec29_closed": 349,
+      "live_dec30_closed": 346,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "later_tie_dec30",
+      "competitor_note": "Strict global improvement at release (2026-12-29); later tied on 2026-12-30 10:30:22 UTC in compxed/fmm-4x4x6 (commit 474b205c / f69b65c6; compxed SOURCES.md acknowledges Lyle for 5x7x14)."
     },
     {
       "format": "5x9x21",
@@ -164,7 +225,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x9x21_m633_Z12.json.gz",
       "sha256_gz": "e287d8420a4b09335c9f89ae38d970dcd725d8ad520d584fce3ce6076a021307",
-      "sha256_json": "7036b0f0d7c18c81b310e5099abf5c454a6337ce4efd2a20a6862269465e23b3"
+      "sha256_json": "7036b0f0d7c18c81b310e5099abf5c454a6337ce4efd2a20a6862269465e23b3",
+      "expanded_dec29_closed": 639,
+      "live_dec30_closed": 639,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x9x22",
@@ -188,7 +253,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x9x22_m662_Z12.json.gz",
       "sha256_gz": "fd129d49ae96e245f4805c0b4c5d745f6061870fbba6f0d3eee18294e264facc",
-      "sha256_json": "b346f564b547048444809d64b8fb80e7ae49e806c32845919d55be33d76a9ce9"
+      "sha256_json": "b346f564b547048444809d64b8fb80e7ae49e806c32845919d55be33d76a9ce9",
+      "expanded_dec29_closed": 667,
+      "live_dec30_closed": 667,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x9x23",
@@ -212,7 +281,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x9x23_m690_Z12.json.gz",
       "sha256_gz": "d8dee13e7b19210532cd3d8af474b6f617f8e7658651486d28b121e7e6e59ec9",
-      "sha256_json": "2f95df7070c64d64d07ab05d6c9a15dde09a0adc0ac94fafaf595a71ffc02d7a"
+      "sha256_json": "2f95df7070c64d64d07ab05d6c9a15dde09a0adc0ac94fafaf595a71ffc02d7a",
+      "expanded_dec29_closed": 697,
+      "live_dec30_closed": 697,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x10x17",
@@ -236,7 +309,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x10x17_m581_Z12.json.gz",
       "sha256_gz": "d1fbed5b54aeeb4eaace82282d48ecda52ab191200d90ba4fbfd74e00c67f7dc",
-      "sha256_json": "d232ec4f946ac5a96b59853806d1622ae20393f6bca001291b03c285f68ecf1c"
+      "sha256_json": "d232ec4f946ac5a96b59853806d1622ae20393f6bca001291b03c285f68ecf1c",
+      "expanded_dec29_closed": 584,
+      "live_dec30_closed": 584,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x11x17",
@@ -260,7 +337,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x11x17_m636_Z12.json.gz",
       "sha256_gz": "e7f23d76f187076b1574730679a52ec695c1fd61dc0c3e7bb508ac0607704020",
-      "sha256_json": "3da020469d039328447105fb5db907f5fbb3063c0002324ffc61401311a44e64"
+      "sha256_json": "3da020469d039328447105fb5db907f5fbb3063c0002324ffc61401311a44e64",
+      "expanded_dec29_closed": 640,
+      "live_dec30_closed": 640,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x13x15",
@@ -284,7 +365,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x13x15_m667_Z12.json.gz",
       "sha256_gz": "21a3238998bc0bd32223f44035b5cc4bcb23add1a5d84d70696b03112a13edc3",
-      "sha256_json": "39a328f9f3472c4a3fa88c723f800ccc732145926f0f87f026ab55d66a4da132"
+      "sha256_json": "39a328f9f3472c4a3fa88c723f800ccc732145926f0f87f026ab55d66a4da132",
+      "expanded_dec29_closed": 666,
+      "live_dec30_closed": 666,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "competitor_note": "Superseded pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 666 (dyadic, labeled Q in table)."
     },
     {
       "format": "5x13x17",
@@ -308,7 +394,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x13x17_m750_Z12.json.gz",
       "sha256_gz": "47daaf765828bdbe0e1972e42677747e3206ad502117e660dd839f13611f7958",
-      "sha256_json": "e79a5ce7b58989a4ed0a66b458c77a2882d28f2d4cd198c28dab973ee566e451"
+      "sha256_json": "e79a5ce7b58989a4ed0a66b458c77a2882d28f2d4cd198c28dab973ee566e451",
+      "expanded_dec29_closed": 754,
+      "live_dec30_closed": 754,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x13x27",
@@ -332,7 +422,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x13x27_m1165_Q.json.gz",
       "sha256_gz": "52d2c276e72231ee1101bc2bbda60def6fe8286618e77a122cd0ded71a746e5c",
-      "sha256_json": "ffacde7838bf2c983975c281c466a667d64693ce34fc2f942551346459634b04"
+      "sha256_json": "ffacde7838bf2c983975c281c466a667d64693ce34fc2f942551346459634b04",
+      "expanded_dec29_closed": 1173,
+      "live_dec30_closed": 1173,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x14x20",
@@ -356,7 +450,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x14x20_m932_Z12.json.gz",
       "sha256_gz": "a0876edc093d468bcd19e656450816b6d7920dc68b66ca9299097ca46cb313b1",
-      "sha256_json": "8d9bd83d1158828ec29ad4a4e6b4f86442de14062f35ee69b92c3a92eed40f16"
+      "sha256_json": "8d9bd83d1158828ec29ad4a4e6b4f86442de14062f35ee69b92c3a92eed40f16",
+      "expanded_dec29_closed": 942,
+      "live_dec30_closed": 942,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x14x27",
@@ -380,7 +478,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x14x27_m1243_Q.json.gz",
       "sha256_gz": "5b26f59c5e4af116092f2d5040fe3cda3d169a7c1c88c2b7082f3b47c5428d7d",
-      "sha256_json": "8c440dd0c5e68726cfe564e768175c9914006accd283acc9487394c401e79666"
+      "sha256_json": "8c440dd0c5e68726cfe564e768175c9914006accd283acc9487394c401e79666",
+      "expanded_dec29_closed": 1258,
+      "live_dec30_closed": 1258,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x15x29",
@@ -404,7 +506,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x15x29_m1407_Z12.json.gz",
       "sha256_gz": "967f0e47b83a134a0c14ad2655dcfeac2bb5faefd10cd37714272409ce7fac6b",
-      "sha256_json": "0e3225d935adea7c6b8e9d88b25a0ac8e759448d760e2ceb2a7ae08f5d9fd88d"
+      "sha256_json": "0e3225d935adea7c6b8e9d88b25a0ac8e759448d760e2ceb2a7ae08f5d9fd88d",
+      "expanded_dec29_closed": 1417,
+      "live_dec30_closed": 1417,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x15x30",
@@ -428,7 +534,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x15x30_m1438_Z12.json.gz",
       "sha256_gz": "304c7f6839e63a447c6a9e6e4a6d0c991d14a06c0441930d405682df3e1fb3bb",
-      "sha256_json": "0164f3b2e71a8d5681b72a867d72978c9946c170a7a23053d748f8c809581837"
+      "sha256_json": "0164f3b2e71a8d5681b72a867d72978c9946c170a7a23053d748f8c809581837",
+      "expanded_dec29_closed": 1450,
+      "live_dec30_closed": 1450,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x16x16",
@@ -452,7 +562,12 @@
       "method": "Pre-projection oblique shared-factor block synthesis from flipped 2x4x4:26 + inner (3,4,4)",
       "certificate_file": "certificates/global_49/5x16x16_m863_Q.json.gz",
       "sha256_gz": "19bc0000f1255017d3272fa4a08c1a61249643d0d8f81b00ed1152e348dae328",
-      "sha256_json": "ebacc35a9ec4a710efd8d80e885764abdc06c8207b290983c4e78d244f74ee1f"
+      "sha256_json": "ebacc35a9ec4a710efd8d80e885764abdc06c8207b290983c4e78d244f74ee1f",
+      "expanded_dec29_closed": 858,
+      "live_dec30_closed": 858,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "competitor_note": "Superseded pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 858 (integral Z, labeled Q in table)."
     },
     {
       "format": "5x20x32",
@@ -476,7 +591,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x20x32_m2052_Q.json.gz",
       "sha256_gz": "9a1d91a861d24de7e425193d8ffcb4dff4900095b649a6bad37eb07ab161f59c",
-      "sha256_json": "7aedaf6c2b15525e374f44f1c52aae011bb936fde4bbdcbb4d54f6fe599094ba"
+      "sha256_json": "7aedaf6c2b15525e374f44f1c52aae011bb936fde4bbdcbb4d54f6fe599094ba",
+      "expanded_dec29_closed": 2068,
+      "live_dec30_closed": 2068,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "5x21x24",
@@ -500,7 +619,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/5x21x24_m1609_Q.json.gz",
       "sha256_gz": "677d4cbe313f1fd8f8ad418d75939e16d63ed2d7d38c02f4866a894336970045",
-      "sha256_json": "88894a06db115dfca2bb459a2b1e4dfb09928eaaeac759e1f8508c87fe667b75"
+      "sha256_json": "88894a06db115dfca2bb459a2b1e4dfb09928eaaeac759e1f8508c87fe667b75",
+      "expanded_dec29_closed": 1624,
+      "live_dec30_closed": 1609,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "later_tie_dec30",
+      "competitor_note": "Strict global improvement at release (2026-12-29); later tied on 2026-12-30 15:29:34 UTC in compxed/fmm-4x4x6 (commit 8a82da3a / f69b65c6)."
     },
     {
       "format": "6x8x17",
@@ -524,7 +648,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/6x8x17_m536_Q.json.gz",
       "sha256_gz": "f16c3b645647b0451ec157321a88f63be97c1f7a15f466a5a4f3133b046035fb",
-      "sha256_json": "55675486424160fb8f054e39fc402420555be9a53829ebdf90e5515ce341f22f"
+      "sha256_json": "55675486424160fb8f054e39fc402420555be9a53829ebdf90e5515ce341f22f",
+      "expanded_dec29_closed": 539,
+      "live_dec30_closed": 539,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "6x8x21",
@@ -548,7 +676,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/6x8x21_m655_Z12.json.gz",
       "sha256_gz": "d1bb9e0d460a0daf33b5a39861f2ad551186b2631933ede4c773663dc6fdfff1",
-      "sha256_json": "9cbaa9196cfa3b83f8390c7e0ce21ece6a929bac28430d76aa19a9edefff31d7"
+      "sha256_json": "9cbaa9196cfa3b83f8390c7e0ce21ece6a929bac28430d76aa19a9edefff31d7",
+      "expanded_dec29_closed": 659,
+      "live_dec30_closed": 659,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "6x9x23",
@@ -572,7 +704,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/6x9x23_m772_Z12.json.gz",
       "sha256_gz": "87e42ef3eff1d2ba687ede0f735115a015a4f5ed561e581abfa306d47e89ad55",
-      "sha256_json": "6ec86c2fc76b5f4ba81a83d9d2ce7d76adb286046962958d29ad83ba4d9da851"
+      "sha256_json": "6ec86c2fc76b5f4ba81a83d9d2ce7d76adb286046962958d29ad83ba4d9da851",
+      "expanded_dec29_closed": 780,
+      "live_dec30_closed": 780,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "6x11x22",
@@ -596,7 +732,11 @@
       "method": "Pre-projection oblique shared-factor block synthesis (dyadic)",
       "certificate_file": "certificates/global_49/6x11x22_m912_Z12.json.gz",
       "sha256_gz": "b80f05be36dbcdadf6a00e10fb2bb87cb8844f334b6c0af2bf22a790abd77ab6",
-      "sha256_json": "0bb2ce1e355dec0397ac28eb4f1c7e9321cdeff08602c7ae58b6e1eb370b365a"
+      "sha256_json": "0bb2ce1e355dec0397ac28eb4f1c7e9321cdeff08602c7ae58b6e1eb370b365a",
+      "expanded_dec29_closed": 916,
+      "live_dec30_closed": 916,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x9x13",
@@ -620,7 +760,15 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x9x13_m559_ZT.json.gz",
       "sha256_gz": "5b24db65367903883a2380961057248908fcf95d3f11740b8d83d1fca3f845d0",
-      "sha256_json": "9dbd24dae322fab18ba7207a4a01a6c8d7bb6824ea2c519ec1302886427a0a57"
+      "sha256_json": "9dbd24dae322fab18ba7207a4a01a6c8d7bb6824ea2c519ec1302886427a0a57",
+      "expanded_dec29_closed": 557,
+      "live_dec30_closed": 557,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "ring_specific_zt_status": "strict_zt_record",
+      "prior_zt_closed": 563,
+      "gain_vs_zt": -4,
+      "competitor_note": "Superseded globally pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 557 (dyadic, labeled Q in table). Retains ring-specific strict pure-ternary (ZT) improvement over prior 563 ZT (-4 ZT)."
     },
     {
       "format": "7x9x20",
@@ -644,7 +792,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x9x20_m812_Q.json.gz",
       "sha256_gz": "8e76585635fbc44b46b49ee6566869c702fe9a677fa513f0fbafc1ccf2fc738a",
-      "sha256_json": "cd4a66531ded74a24f7d5377828ac6eddeacd96166bb68128ca69dcb94bd45c9"
+      "sha256_json": "cd4a66531ded74a24f7d5377828ac6eddeacd96166bb68128ca69dcb94bd45c9",
+      "expanded_dec29_closed": 816,
+      "live_dec30_closed": 816,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x9x21",
@@ -668,7 +820,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x9x21_m847_Q.json.gz",
       "sha256_gz": "019ab50778bc4405d4ffaa6004caa77f6e958b34e19b19567b31f5f8d61e6295",
-      "sha256_json": "f23e21f797b1bcf61d37571b46d230c4240994da7ace6d570a7c4fbd92d779e0"
+      "sha256_json": "f23e21f797b1bcf61d37571b46d230c4240994da7ace6d570a7c4fbd92d779e0",
+      "expanded_dec29_closed": 859,
+      "live_dec30_closed": 859,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x9x22",
@@ -692,7 +848,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x9x22_m890_Q.json.gz",
       "sha256_gz": "6829109c3bb503a185304c33236b921cf372be0e046cc7b09048b9e2f97576fb",
-      "sha256_json": "94749e5a6e756d1f565d3e1d2ccde2ba20269f2cadba18f2cc1012c85ca977bc"
+      "sha256_json": "94749e5a6e756d1f565d3e1d2ccde2ba20269f2cadba18f2cc1012c85ca977bc",
+      "expanded_dec29_closed": 894,
+      "live_dec30_closed": 894,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x9x23",
@@ -716,7 +876,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x9x23_m931_Z12.json.gz",
       "sha256_gz": "b1e4f8e699ae3740da30a69cb57a950179918ae35b1461ead1461e7020654f93",
-      "sha256_json": "ee0b0ee7df104ba2e73878884cca6c7c3f457c4cc3426173bda988ddd78a4ad8"
+      "sha256_json": "ee0b0ee7df104ba2e73878884cca6c7c3f457c4cc3426173bda988ddd78a4ad8",
+      "expanded_dec29_closed": 939,
+      "live_dec30_closed": 939,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x11x17",
@@ -740,7 +904,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x11x17_m861_Z12.json.gz",
       "sha256_gz": "ff000c9533021e26406bd39f42d68f45fe0401299a558e6b5c6fcd4457a10f0e",
-      "sha256_json": "ea172c9753365a728da5d8239d85def52b95bb83404a5c1b42f28f05668107f6"
+      "sha256_json": "ea172c9753365a728da5d8239d85def52b95bb83404a5c1b42f28f05668107f6",
+      "expanded_dec29_closed": 866,
+      "live_dec30_closed": 866,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x12x16",
@@ -764,7 +932,12 @@
       "method": "Pre-projection oblique shared-factor block synthesis from flipped 2x3x4:20 + inner (4,4,4)",
       "certificate_file": "certificates/global_49/7x12x16_m870_Q.json.gz",
       "sha256_gz": "43aa268ab7c928efee4a2cb25309046aa804e7b69a1d8c505d8a7c4556367f38",
-      "sha256_json": "de23e6b594d316b63addbc75724440e723f5c1f42b162c5c0069854176bce988"
+      "sha256_json": "de23e6b594d316b63addbc75724440e723f5c1f42b162c5c0069854176bce988",
+      "expanded_dec29_closed": 868,
+      "live_dec30_closed": 868,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "competitor_note": "Superseded pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 868 (dyadic, labeled Q in table)."
     },
     {
       "format": "7x12x17",
@@ -788,7 +961,12 @@
       "method": "Pre-projection oblique shared-factor block synthesis (dyadic)",
       "certificate_file": "certificates/global_49/7x12x17_m930_Z12.json.gz",
       "sha256_gz": "3e35178cf9056ae4b689f4872d1f6c0ba7a16842f9135f49687bd76ed8cb647c",
-      "sha256_json": "1460180f0f0d46c852ca1c43a706c34d04cb3afcb30512754153a3f478a5b38b"
+      "sha256_json": "1460180f0f0d46c852ca1c43a706c34d04cb3afcb30512754153a3f478a5b38b",
+      "expanded_dec29_closed": 932,
+      "live_dec30_closed": 930,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "later_tie_dec30",
+      "competitor_note": "Strict global improvement at release (2026-12-29); later tied on 2026-12-30 15:29:34 UTC in compxed/fmm-4x4x6 (commit 8a82da3a / f69b65c6)."
     },
     {
       "format": "7x13x17",
@@ -812,7 +990,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x13x17_m1014_Z12.json.gz",
       "sha256_gz": "54ace9a4b72b6dc27a61f7232aa7feea3f827ec40c79877b609ffb0c630dca4a",
-      "sha256_json": "a0d9559a286ebedbb172da84348bb39017f79b1bb7599a3e499ea3c85d2da8f8"
+      "sha256_json": "a0d9559a286ebedbb172da84348bb39017f79b1bb7599a3e499ea3c85d2da8f8",
+      "expanded_dec29_closed": 1022,
+      "live_dec30_closed": 1022,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x13x18",
@@ -836,7 +1018,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x13x18_m1057_Z12.json.gz",
       "sha256_gz": "87d0a59aa6e14a8cfb1a2a7ca3fafbe1ab2e5159d043515d11c168d885294af3",
-      "sha256_json": "f74edebe9e13ed0685519a65386d2e2b7c32f05ce777adb172c0d637c071ca8f"
+      "sha256_json": "f74edebe9e13ed0685519a65386d2e2b7c32f05ce777adb172c0d637c071ca8f",
+      "expanded_dec29_closed": 1064,
+      "live_dec30_closed": 1064,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "7x13x27",
@@ -860,7 +1046,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/7x13x27_m1550_Q.json.gz",
       "sha256_gz": "e8dcdd3a84a21a90e8c21b192eb40e9e54e3c271986f6fc688d9f54d9b3999bc",
-      "sha256_json": "d5fd9b347c0f3dc86b788033d47a9654088e275f4d0d97fbe48585cb2d94aad1"
+      "sha256_json": "d5fd9b347c0f3dc86b788033d47a9654088e275f4d0d97fbe48585cb2d94aad1",
+      "expanded_dec29_closed": 1566,
+      "live_dec30_closed": 1566,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "8x10x26",
@@ -884,7 +1074,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x10x26_m1294_Q.json.gz",
       "sha256_gz": "f2ce865f2e3ecd8cb3f4ddd74d3eee46aa0957916208d3f1dd030a1610edeee9",
-      "sha256_json": "d0ff45c67cff53bd4a5d58d989a941b5b7bcf51970bafc6e1fe7a9dde3422b40"
+      "sha256_json": "d0ff45c67cff53bd4a5d58d989a941b5b7bcf51970bafc6e1fe7a9dde3422b40",
+      "expanded_dec29_closed": 1312,
+      "live_dec30_closed": 1312,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "8x10x27",
@@ -908,7 +1102,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x10x27_m1332_Q.json.gz",
       "sha256_gz": "240ec00f19567849c58a347a9d8b66f855a289cd2c169042ed71c63434613776",
-      "sha256_json": "47b25652abb9575fc17f86b361c61ba9a0b7d5318fbf03e30131f8dbb32e014a"
+      "sha256_json": "47b25652abb9575fc17f86b361c61ba9a0b7d5318fbf03e30131f8dbb32e014a",
+      "expanded_dec29_closed": 1344,
+      "live_dec30_closed": 1344,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "8x10x29",
@@ -932,7 +1130,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x10x29_m1446_Q.json.gz",
       "sha256_gz": "3183181576e048579f7d129e2d20d9d383b930b9168f12d7a769d1bf3531685e",
-      "sha256_json": "81ac411a7949e5a6f9de2b019a02f64f4cee853313e2e51a654505b017629b8d"
+      "sha256_json": "81ac411a7949e5a6f9de2b019a02f64f4cee853313e2e51a654505b017629b8d",
+      "expanded_dec29_closed": 1458,
+      "live_dec30_closed": 1458,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record",
+      "omega_prev_basis": "loo_mutual_bound_1452"
     },
     {
       "format": "8x10x30",
@@ -956,7 +1159,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x10x30_m1488_Q.json.gz",
       "sha256_gz": "b785401df972e2b27357c200d588c4cd0fd1e487344448dcd6fb62eb64f0b089",
-      "sha256_json": "42fac871b16822e3559174887483e6460485f624b173ea4aa2891e6b9ccecae9"
+      "sha256_json": "42fac871b16822e3559174887483e6460485f624b173ea4aa2891e6b9ccecae9",
+      "expanded_dec29_closed": 1498,
+      "live_dec30_closed": 1498,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "8x11x14",
@@ -980,7 +1187,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x11x14_m796_Z12.json.gz",
       "sha256_gz": "c7f490dfdb942515f573e060a9036bb690febb67bfe9d23072312a6b563958b8",
-      "sha256_json": "a13eeba5502dd01aedcc049f6969ce582a026b1e857dd4fe167e44c89c090a54"
+      "sha256_json": "a13eeba5502dd01aedcc049f6969ce582a026b1e857dd4fe167e44c89c090a54",
+      "expanded_dec29_closed": 796,
+      "live_dec30_closed": 796,
+      "status_at_release_dec29": "prior_tie",
+      "status_live_dec30": "prior_tie",
+      "competitor_note": "Prior tie in sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 796 (dyadic, labeled Q in table)."
     },
     {
       "format": "8x14x17",
@@ -1004,7 +1216,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/8x14x17_m1200_Z12.json.gz",
       "sha256_gz": "a65af35e3f87e02968ea025560f5b5c12a34fe1c38923717cd5eb4dc39a00f65",
-      "sha256_json": "40bc628c7f3b7a670220cd5c567ed5fe47b4564c057cb6109030a35b8bf64f9b"
+      "sha256_json": "40bc628c7f3b7a670220cd5c567ed5fe47b4564c057cb6109030a35b8bf64f9b",
+      "expanded_dec29_closed": 1206,
+      "live_dec30_closed": 1206,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "9x11x13",
@@ -1028,7 +1244,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/9x11x13_m830_Z12.json.gz",
       "sha256_gz": "7459c48cbae1d4f8a3e738deffc15bcd5bfc741011b9f6026c2178b0300ca07d",
-      "sha256_json": "6171faf80a7d104975c411646089cb91d54385ca275ad06a767bdfb6f45cd1af"
+      "sha256_json": "6171faf80a7d104975c411646089cb91d54385ca275ad06a767bdfb6f45cd1af",
+      "expanded_dec29_closed": 828,
+      "live_dec30_closed": 828,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "competitor_note": "Superseded pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 828 (dyadic, labeled Q in table)."
     },
     {
       "format": "9x13x13",
@@ -1052,7 +1273,12 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/9x13x13_m972_Z12.json.gz",
       "sha256_gz": "65b3a1a65814a3594b0d0ad9ca46fc1e4dfea33da12415fc290c1a0607fcd34f",
-      "sha256_json": "a7143b4fc7074e19032f53f5c7cdc240013cf569e4d49b28c4585fb14ced0218"
+      "sha256_json": "a7143b4fc7074e19032f53f5c7cdc240013cf569e4d49b28c4585fb14ced0218",
+      "expanded_dec29_closed": 969,
+      "live_dec30_closed": 969,
+      "status_at_release_dec29": "superseded_pre_release",
+      "status_live_dec30": "superseded_pre_release",
+      "competitor_note": "Superseded pre-release by sriputumbaka/fmm-verified-table (commit 02e49b74, public PushEvent 2026-12-29 22:00:20 UTC): rank 969 (dyadic, labeled Q in table)."
     },
     {
       "format": "10x11x20",
@@ -1076,7 +1302,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/10x11x20_m1380_Z.json.gz",
       "sha256_gz": "787560a51fcb82c80107896ec3661a346514154758c3217e1c8cbde0e2f848a5",
-      "sha256_json": "5bad2dcd090643bf35dba3dd65fdfe927ccef84602cbdc1891ce8f634d718888"
+      "sha256_json": "5bad2dcd090643bf35dba3dd65fdfe927ccef84602cbdc1891ce8f634d718888",
+      "expanded_dec29_closed": 1390,
+      "live_dec30_closed": 1390,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "10x14x17",
@@ -1100,7 +1330,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/10x14x17_m1494_Z.json.gz",
       "sha256_gz": "6b25bccca76321f6097241dac8daedb3207405628e7564869573083548992eed",
-      "sha256_json": "9f4f0726ee2e469d14d1b479f502ce56279bad1e91ffc0245b06a0936d583f9d"
+      "sha256_json": "9f4f0726ee2e469d14d1b479f502ce56279bad1e91ffc0245b06a0936d583f9d",
+      "expanded_dec29_closed": 1502,
+      "live_dec30_closed": 1502,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "10x14x23",
@@ -1124,7 +1358,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/10x14x23_m1976_Z.json.gz",
       "sha256_gz": "8f29bd56a998dfc5902fe94ab0c9e0c94192f7a4334af998486f85109bc30023",
-      "sha256_json": "5ab14bb94dae93892302a7fe7ef7e98b57ae5dc18affc23578dcca7b2f6dd797"
+      "sha256_json": "5ab14bb94dae93892302a7fe7ef7e98b57ae5dc18affc23578dcca7b2f6dd797",
+      "expanded_dec29_closed": 1988,
+      "live_dec30_closed": 1988,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "10x14x26",
@@ -1148,7 +1386,11 @@
       "method": "Mixed-direction lane-independent oblique shared-factor synthesis",
       "certificate_file": "certificates/global_49/10x14x26_m2197_Z.json.gz",
       "sha256_gz": "85b5d70dca6a63a7596f35524f581998eef8b881b93948f9a3f752819239d674",
-      "sha256_json": "53bc75c5e8bc30fdf93eead8718ed80ec952e4818dddc88fd740d22e19276fbf"
+      "sha256_json": "53bc75c5e8bc30fdf93eead8718ed80ec952e4818dddc88fd740d22e19276fbf",
+      "expanded_dec29_closed": 2226,
+      "live_dec30_closed": 2226,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "14x28x32",
@@ -1172,7 +1414,11 @@
       "method": "Shared-U pair block synthesis from 7x7x16:496 ZT (24 disjoint pairs: 448*14 + 24*26)",
       "certificate_file": "certificates/global_49/14x28x32_m6896_Z.json.gz",
       "sha256_gz": "47cb5a6a7a2f38640b6944d477900a5ab8ff3417ac8279be1068dad0d9b9ff1b",
-      "sha256_json": "354bf935894da96289d68172ec3c747cdfea88fceb14a8d44115970cedd15be8"
+      "sha256_json": "354bf935894da96289d68172ec3c747cdfea88fceb14a8d44115970cedd15be8",
+      "expanded_dec29_closed": 6928,
+      "live_dec30_closed": 6928,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     },
     {
       "format": "21x21x32",
@@ -1196,7 +1442,11 @@
       "method": "Shared-U pair block synthesis from 7x7x16:496 ZT (24 disjoint pairs: 448*15 + 24*29)",
       "certificate_file": "certificates/global_49/21x21x32_m7416_Z.json.gz",
       "sha256_gz": "a82cc11dac59f1e7273d012a83770e7c5eddb781698d65a352215c621ce026c3",
-      "sha256_json": "21df81f5e721eb4c867dfdc4982460fc812b9615ba9530ad75e2653ade64551e"
+      "sha256_json": "21df81f5e721eb4c867dfdc4982460fc812b9615ba9530ad75e2653ade64551e",
+      "expanded_dec29_closed": 7440,
+      "live_dec30_closed": 7440,
+      "status_at_release_dec29": "strict_global_improvement",
+      "status_live_dec30": "strict_global_record"
     }
   ],
   "ring_specific_zt_records": [
@@ -1215,7 +1465,11 @@
       "brent_equations": 1822500,
       "method": "Shared-factor synthesis from flipped 3x5x5:58 ZT parent with 3 disjoint shared V-pairs",
       "certificate_file": "certificates/ternary_2/6x15x15_m867_ZT.json",
-      "sha256_json": "43f8346f22e15577ca46a1132b353f86482d366c6f25ab470b248aea018501c3"
+      "sha256_json": "43f8346f22e15577ca46a1132b353f86482d366c6f25ab470b248aea018501c3",
+      "status_at_release_dec29": "strict_zt_record",
+      "status_live_dec30": "strict_zt_record",
+      "live_dec30_zt_closed": 868,
+      "competitor_note": "Remains a strict pure-ternary (ZT) improvement over 868 Z/ZT as of 2026-12-30 18:00 UTC (global all-field bound is 855 Q)."
     },
     {
       "format": "3x14x15",
@@ -1232,13 +1486,23 @@
       "brent_equations": 396900,
       "method": "Direct-sum pure-ternary construction (231 + 231 split); ties global all-field rank 462 in ZT",
       "certificate_file": "certificates/ternary_2/3x14x15_m462_ZT.json",
-      "sha256_json": "66073c58a7ed3b55b95fcc84e8f9bb2d917ae6c64fb41d3b76dc3e6c95fd6ff5"
+      "sha256_json": "66073c58a7ed3b55b95fcc84e8f9bb2d917ae6c64fb41d3b76dc3e6c95fd6ff5",
+      "status_at_release_dec29": "strict_zt_record",
+      "status_live_dec30": "later_zt_tie_dec30",
+      "live_dec30_zt_closed": 462,
+      "competitor_note": "Strict pure-ternary (ZT) improvement at release vs 468 ZT (tying prior non-ternary global 462 Z whose entries include magnitude 2); later tied in ZT on 2026-12-30 13:15:38 UTC in compxed/fmm-4x4x6 (commit a977b8d7 / f69b65c6)."
     }
   ],
   "obstruction_results": [
     {
       "id": "cyclic_trace_orbit_obstruction",
-      "statement": "Under the full de Groote isotropy and scaling group GL(Qbar)^3 x (Qbar*)^R, pairwise cyclic traces tr(T_r T_s) are identically invariant. Any negative p-adic valuation v_p(tr(T_r T_s)) < 0 unconditionally obstructs clearing denominators to Z, Z_p, or any ring of algebraic integers O_K.",
+      "statement": "Under the de Groote isotropy and term-rescaling group GL_m(Qbar) x GL_n(Qbar) x GL_p(Qbar) x (Qbar*)^(2R) (where each triple (a_r, b_r, c_r) with a_r b_r c_r = 1 has two free parameters per term, forming a 2R-dimensional rescaling torus before quotienting any kernel), pairwise cyclic traces tr(T_r T_s) are identically invariant. Any negative p-adic valuation v_p(tr(T_r T_s)) < 0 (or negative valuation at a finite place v of a number field K) obstructs clearing denominators to Z, Z_p, or O_K.",
+      "prior_art": [
+        "Moran, Schwartz, and Yuan (arXiv:2602.13171, Feb 2026, Section 3.2 & Proposition 3): anticipated the pairwise cyclic trace integrality barrier and explicit 4x4x4 rank-48 half-valued witness.",
+        "Aghilliotti (Okidoki9903/unsolved-science, commit 1f526f09, Nov 30, 2026): anticipated the 4x4x4 rank-48 rational orbit, rescaling, and 2-adic integrality barrier."
+      ],
+      "distinct_contribution": "Independent exact verification plus full cyclic pair-trace reduced-denominator histograms for ranks 48, 72, and 151, and applications to 4x4x6:72 Q and 6x6x6:151 Q.",
+      "transformed_test_scope": "The transformed-example numerical check in verification/verify_obstructions.py verifies denominator-histogram preservation under an explicit GL_4(Q)^3 x (Q*)^(2*48) transform; exact pairwise invariance of each tr(T_r T_s) follows from the algebraic conjugation proof.",
       "verified_instances": [
         {
           "scheme": "4x4x4:48 Z[1/2] (fmm.univ-lille.fr)",
@@ -1285,7 +1549,13 @@
     },
     {
       "id": "alphatensor_4x4x4_47_mod4_obstruction",
-      "statement": "AlphaTensor's 4x4x4 rank-47 F_2 scheme admits no Hensel lift to Z/4Z. Certified by an explicit 491-equation GF(2) Farkas/XOR witness.",
+      "statement": "AlphaTensor 4x4x4 rank-47 F_2 scheme admits no Hensel lift to Z/4Z. Certified by an explicit 491-row GF(2) XOR Farkas witness (certificates/mod4_certificate.json).",
+      "prior_art": [
+        "Kauers and Moosbauer (arXiv:2212.01175): previously reported failed mod-4 lifting at rank 47.",
+        "Cloudroom (matyasstoch/cloudroom-math, Oct 8, 2026, Theorem 4): previously established AlphaTensor 4x4x4:47 mod-4 nonliftability and the 2117/2118/139 Jacobian and gauge tangent-space ranks (with broader extension-field scope).",
+        "Stapleton (drakestapleton/omega-fmm, Dec 6, 2026): previously published a weight-560 dual witness and a 0/332 rank-48 mod-4 lift survey with observed maximum Jacobian rank 2159."
+      ],
+      "distinct_contribution": "Explicit 491-row GF(2) XOR dual certificate (certificates/mod4_certificate.json) with standalone zero-dependency verification.",
       "certificate_file": "certificates/mod4_certificate.json",
       "sha256_json": "704c484b365854c5bb6714ce3745bf7eccb33af5d9f4c3d9309f04a8ea54ebd4",
       "unique_equations": 491,
@@ -1296,11 +1566,12 @@
     },
     {
       "id": "f2_rank48_mod4_lift_survey",
-      "statement": "Independent deterministic clean-room survey of 403 distinct F_2 4x4x4 rank-48 schemes across three flip/split/plus walk families found 0/403 liftable to Z/4Z (aug = jac + 1 for all 403, each certified by an explicit XOR witness; Jacobian rank range 2141..2159 with 104/403 at observed maximum 2159; gauge rank 141 throughout).",
+      "status": "reported_only_empirical_summary",
+      "statement": "Reported-only empirical summary of a 403-scheme F_2 4x4x4 rank-48 mod-4 lift survey across three walk families (51 split/flip, 200 plus/flip, 152 longer walks with rank-49 excursions): 0/403 lifted to Z/4Z (aug = jac + 1 for all 403; Jacobian rank 2141..2159 with 104/403 at observed maximum 2159; gauge rank 141 throughout). Note that Stapleton (drakestapleton/omega-fmm, Dec 6, 2026) previously reported 0/332 rank-48 lifts with the same observed maximum 2159.",
       "qualifications": [
-        "Original 403 sampled schemes were not archived; all reported counts reflect the independently replicated deterministic clean-room 403-scheme survey (104/403 at rank 2159, all 403 with explicit XOR obstructions).",
-        "Both rank-49 positive controls reduce to binary Strassen-squared (2101/2101), representing one distinct binary positive control.",
-        "Jacobian rank 2159 is strictly an observed maximum across the 403 sampled schemes (general gauge upper bound 2163 = 2304 - 141), not a proved universal upper bound or full-component impossibility."
+        "Reported-only empirical summary: the 403 sampled schemes, walk generator, seeds, per-point XOR witnesses, and positive-control input files are NOT bundled in this archive, so these counts cannot be independently replayed from this repository.",
+        "Both named integral rank-49 positive controls reduce modulo 2 to binary Strassen-squared (2101/2101), representing one distinct binary positive control.",
+        "Jacobian rank 2159 is strictly an observed sample maximum (general gauge upper bound 2163 = 2304 - 141), not a proved universal upper bound or full-component impossibility proof."
       ]
     }
   ],

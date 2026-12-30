@@ -1,19 +1,23 @@
 // Portable C++20 Exact Brent-Equation Matrix Multiplication Tensor Verifier
 //
 // Zero floating-point arithmetic anywhere in verification logic.
-// Uses strict exact rational parsing, LCM denominator clearing, provable
-// overflow guards, and 128-bit exact integer accumulation across all
-// (m*n)*(n*p)*(m*p) Brent equations.
+// Uses strict exact rational parsing (64-bit signed numerators/denominators),
+// LCM denominator clearing, explicit 16-bit index limit validation
+// (R, m*n, n*p, m*p <= 65535), pre-multiplication __int128 overflow guards
+// bounded by LIM = 10^35 (well below INT128_MAX ~ 1.7 * 10^38), and 128-bit
+// exact integer accumulation across all (m*n)*(n*p)*(m*p) Brent equations.
 //
 // Supports both plain .json and gzip-compressed .json.gz tensor certificates.
+// Reading .json.gz files invokes the POSIX `gzip` executable directly via
+// fork()/execvp("gzip", {"gzip", "-dc", path}) without shell expansion.
 //
-// Build (zero external libraries required):
+// Build (zero external C++ libraries required; requires `gzip` on PATH for .gz):
 //   clang++ -std=c++20 -O3 -Wall -Wextra verification/verify_tensors.cpp -o verify_tensors
 //
 // Usage:
-//   ./verify_tensors --all [repo_root]
-//   ./verify_tensors --file <tensor.json[.gz]> [expected_ring]
-//   ./verify_tensors --negtest <base_tensor.json[.gz]> [non_zt_tensor.json[.gz]]
+//   ./verify_tensors [--threads N] --all [repo_root]
+//   ./verify_tensors [--threads N] --file <tensor.json[.gz]> [expected_ring]
+//   ./verify_tensors [--threads N] --negtest <base_tensor.json[.gz]> [non_zt_tensor.json[.gz]]
 
 #include <algorithm>
 #include <atomic>
@@ -367,10 +371,10 @@ struct Parser {
             while (true) {
                 std::string k = parse_string();
                 expect(':');
-                if (k == "global_world_records" ||
+                if (k == "global_schemes" || k == "global_world_records" ||
                     k == "ring_specific_zt_records") {
                     std::string kind =
-                        (k == "global_world_records") ? "GLOBAL" : "ZT_RING";
+                        (k == "ring_specific_zt_records") ? "ZT_RING" : "GLOBAL";
                     expect('[');
                     if (peek() != ']') {
                         while (true) {
@@ -457,6 +461,10 @@ static VerifyResult verify_tensor(const Tensor& t,
     size_t mn = (size_t)t.m * t.n;
     size_t np = (size_t)t.n * t.p;
     size_t mp = (size_t)t.m * t.p;
+    if (R > 65535 || mn > 65535 || np > 65535 || mp > 65535) {
+        res.error = "Dimension or rank exceeds supported 16-bit index limit (65535)";
+        return res;
+    }
 
     bool all_zt = true, all_z = true, all_z12 = true;
     for (size_t r = 0; r < R; ++r) {
@@ -522,21 +530,30 @@ static VerifyResult verify_tensor(const Tensor& t,
 
             for (size_t u = 0; u < mn; ++u) {
                 if (t.U[r][u].num != 0) {
-                    i128 val = (i128)t.U[r][u].num * (du / t.U[r][u].den);
+                    i128 mult = du / t.U[r][u].den;
+                    i128 abs_num = i128_abs((i128)t.U[r][u].num);
+                    if (abs_num > LIM / mult) throw std::runtime_error("Overflow (U scaled numerator)");
+                    i128 val = (i128)t.U[r][u].num * mult;
                     U_by_u[u].push_back({(uint16_t)r, val});
                     if (i128_abs(val) > max_u[r]) max_u[r] = i128_abs(val);
                 }
             }
             for (size_t v = 0; v < np; ++v) {
                 if (t.V[r][v].num != 0) {
-                    i128 val = (i128)t.V[r][v].num * (dv / t.V[r][v].den);
+                    i128 mult = dv / t.V[r][v].den;
+                    i128 abs_num = i128_abs((i128)t.V[r][v].num);
+                    if (abs_num > LIM / mult) throw std::runtime_error("Overflow (V scaled numerator)");
+                    i128 val = (i128)t.V[r][v].num * mult;
                     V_nz[r].push_back({(uint16_t)v, val});
                     if (i128_abs(val) > max_v[r]) max_v[r] = i128_abs(val);
                 }
             }
             for (size_t w = 0; w < mp; ++w) {
                 if (t.W[r][w].num != 0) {
-                    i128 val = (i128)t.W[r][w].num * (dw / t.W[r][w].den);
+                    i128 mult = dw / t.W[r][w].den;
+                    i128 abs_num = i128_abs((i128)t.W[r][w].num);
+                    if (abs_num > LIM / mult) throw std::runtime_error("Overflow (W scaled numerator)");
+                    i128 val = (i128)t.W[r][w].num * mult;
                     W_nz[r].push_back({(uint16_t)w, val});
                     if (i128_abs(val) > max_w[r]) max_w[r] = i128_abs(val);
                 }
@@ -688,20 +705,37 @@ static Tensor load_tensor_file(const std::string& path) {
 }
 
 int main(int argc, char** argv) {
-    if (argc < 2) {
+    int nthreads = (int)std::max(1u, std::thread::hardware_concurrency());
+    std::vector<std::string> pos;
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if (arg == "--threads") {
+            if (i + 1 >= argc) {
+                std::cerr << "--threads requires a positive integer argument\n";
+                return 2;
+            }
+            nthreads = std::stoi(argv[++i]);
+            if (nthreads < 1) {
+                std::cerr << "--threads must be >= 1\n";
+                return 2;
+            }
+        } else {
+            pos.push_back(arg);
+        }
+    }
+    if (pos.empty()) {
         std::cerr
             << "Usage:\n"
-            << "  verify_tensors --all [repo_root]\n"
-            << "  verify_tensors --file <tensor.json[.gz]> [expected_ring]\n"
-            << "  verify_tensors --negtest <base.json[.gz]> [non_zt.json[.gz]]\n";
+            << "  verify_tensors [--threads N] --all [repo_root]\n"
+            << "  verify_tensors [--threads N] --file <tensor.json[.gz]> [expected_ring]\n"
+            << "  verify_tensors [--threads N] --negtest <base.json[.gz]> [non_zt.json[.gz]]\n";
         return 2;
     }
-    std::string mode = argv[1];
-    int nthreads = (int)std::max(1u, std::thread::hardware_concurrency());
+    std::string mode = pos[0];
 
-    if (mode == "--file" && argc >= 3) {
-        std::string path = argv[2];
-        std::string expected_ring = (argc >= 4) ? argv[3] : "";
+    if (mode == "--file" && pos.size() >= 2) {
+        std::string path = pos[1];
+        std::string expected_ring = (pos.size() >= 3) ? pos[2] : "";
         Tensor t = load_tensor_file(path);
         VerifyResult r = verify_tensor(t, expected_ring, nthreads);
         std::cout << (r.ok ? "PASS" : "FAIL") << "\t" << r.m << "x" << r.n
@@ -714,8 +748,8 @@ int main(int argc, char** argv) {
         return r.ok ? 0 : 1;
     }
 
-    if (mode == "--negtest" && argc >= 3) {
-        std::string path = argv[2];
+    if (mode == "--negtest" && pos.size() >= 2) {
+        std::string path = pos[1];
         Tensor base = load_tensor_file(path);
         auto base_res = verify_tensor(base, "", nthreads);
         if (!base_res.ok) {
@@ -787,7 +821,7 @@ int main(int argc, char** argv) {
         }
         // 5. Wrong ring label (claim ZT on a non-ZT tensor)
         {
-            std::string qpath = (argc >= 4) ? argv[3] : path;
+            std::string qpath = (pos.size() >= 3) ? pos[2] : path;
             Tensor t = load_tensor_file(qpath);
             auto r = verify_tensor(t, "ZT", nthreads);
             std::cout << "NEG5_WRONG_RING_LABEL: rejected="
@@ -821,7 +855,7 @@ int main(int argc, char** argv) {
     }
 
     if (mode == "--all") {
-        fs::path root = (argc >= 3) ? fs::path(argv[2]) : fs::current_path();
+        fs::path root = (pos.size() >= 2) ? fs::path(pos[1]) : fs::current_path();
         fs::path port_path = root / "data" / "FINAL_PORTFOLIO.json";
         std::string port_text = read_file_bytes(port_path.string());
         Parser parser{port_text};
